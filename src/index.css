@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply text-slate-700 bg-white;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply rounded-full bg-green-600 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-green-700 hover:shadow-lg active:scale-95;
+  }
+  .btn-outline {
+    @apply rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition-all hover:border-green-500 hover:text-green-600 hover:shadow-md active:scale-95;
+  }
+  .section-padding {
+    @apply px-6 py-16 lg:px-10 lg:py-24;
+  }
+  .card-container {
+    @apply rounded-3xl border border-black/5 bg-white p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl ring-1 ring-black/5;
+  }
+}
+
+/* Custom Medical Theme Variables for v4 */
+@theme {
+  --color-medical-light: #f8fcf8;
+  --color-medical-soft: #eef7ef;
+  --color-medical-green: #16a34a;
+  --color-medical-emerald: #10b981;
+  --color-medical-peach: #fffaf5;
+  --color-medical-beige: #fff6ee;
+  
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
